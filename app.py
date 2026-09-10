@@ -1,20 +1,28 @@
 import streamlit as st
 import pandas as pd
-import PyPDF2
+try:
+    import PyPDF2
+except ModuleNotFoundError:
+    PyPDF2 = None
+
 from textblob import TextBlob
 import plotly.express as px
 import plotly.graph_objects as go
 from collections import Counter
 import re
 
-st.set_page_config(page_title="Product Review Sentiment Analysis", layout="wide")
+st.set_page_config(page_title="Product Review Sentiment analysis", layout="wide")
 
 st.title("📊 Product Review Sentiment Analysis")
 
 uploaded_file = st.file_uploader("Upload PDF with Product Reviews", type=['pdf'])
 
 def extract_text_from_pdf(pdf_file):
+    if PyPDF2 is None:
+        st.error("PyPDF2 is not installed in the current Python environment. Install it with: pip install -r requirements.txt")
+        return ""
     pdf_reader = PyPDF2.PdfReader(pdf_file)
+
     text = ""
     for page in pdf_reader.pages:
         text += page.extract_text()
