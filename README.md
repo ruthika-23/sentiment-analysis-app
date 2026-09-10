@@ -16,9 +16,9 @@ https://sentiment-analysis-app-kyd2wter7aw3gguzgfgtev.streamlit.app/
   - Neutral
 - Polarity score calculation using TextBlob
 - Interactive visualizations using Plotly:
+  - Histogram
   - Pie Chart
   - Bar Chart
-  - Histogram
 - Review filtering by sentiment
 - Individual review analysis
 - CSV export functionality
